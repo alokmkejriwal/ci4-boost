@@ -1,0 +1,73 @@
+{
+    "name": "codeigniter-ps/ci4-boost",
+    "description": "A CodeIgniter 4 MCP server that gives AI coding agents (Claude Code, Cursor, Codex, Windsurf, Zed, Copilot) live context about your app: schema, routes, models, filters, migrations and more.",
+    "keywords": [
+        "codeigniter",
+        "codeigniter4",
+        "mariadb",
+        "mysql",
+        "mcp",
+        "ai",
+        "agent",
+        "dev"
+    ],
+    "homepage": "https://github.com/alokmkejriwal/ci4-boost",
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "Alok Kejriwal",
+            "email": "alok.kejriwal@hotmail.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/alokmkejriwal/ci4-boost/issues",
+        "source": "https://github.com/alokmkejriwal/ci4-boost"
+    },
+    "require": {
+        "php": "^8.1",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "codeigniter4/framework": "^4.4",
+        "phpunit/phpunit": "^10.5 || ^11.0",
+        "friendsofphp/php-cs-fixer": "^3.49",
+        "phpstan/phpstan": "^1.10 || ^2.0"
+    },
+    "suggest": {
+        "codeigniter4/shield": "Enables the shield_info tool to report your auth configuration."
+    },
+    "autoload": {
+        "psr-4": {
+            "CodeIgniterBoost\\Boost\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CodeIgniterBoost\\Boost\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.2.x-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}

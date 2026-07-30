@@ -1,0 +1,34 @@
+name: Feature request
+description: Suggest a tool, guideline, skill, or editor to support
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the agent getting wrong today?
+      description: >
+        The most useful feature requests start from a concrete failure — a case
+        where your agent guessed instead of knowing. Describe that.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would fix it?
+      description: A new tool, a guideline change, a skill, support for another editor…
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New MCP tool
+        - Change to an existing tool
+        - Guideline or skill content
+        - Support for another editor/agent
+        - Something else
+    validations:
+      required: true

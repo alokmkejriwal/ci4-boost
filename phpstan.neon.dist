@@ -1,0 +1,20 @@
+parameters:
+    level: 6
+    paths:
+        - src
+    excludePaths:
+        analyseAndScan:
+            - tests/Support/FakeCodeIgniter.php
+            - tests/Support/FakeConfigClasses.php
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # CodeIgniter's global helpers are only defined once an application has
+        # booted, so static analysis of a standalone package can't see them.
+        -
+            message: '#^Function (config|service|db_connect|base_url|route_to|clean_path|command|helper|model|single_service|log_message|lang) not found\.$#'
+        # config() and service() are untyped in the framework; every call site
+        # guards with is_object()/is_array() before use.
+        -
+            message: '#^Cannot access property .* on .*(object|null).*$#'
+        -
+            message: '#^Cannot call method .* on .*(object|null).*$#'

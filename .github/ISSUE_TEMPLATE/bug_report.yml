@@ -1,0 +1,58 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please run `php spark boost:doctor --verbose` first — it diagnoses most
+        problems (and its output is the single most useful thing you can include).
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `php spark boost:doctor --verbose`
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+
+  - type: input
+    id: agent
+    attributes:
+      label: Coding agent / editor
+      placeholder: Claude Code 2.x, Cursor 0.4x, Codex CLI, …
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: PHP, CodeIgniter and database versions
+      placeholder: PHP 8.3.2, CodeIgniter 4.5.1, MariaDB 10.11
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Windows 11 / macOS 15 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: textarea
+    id: server-logs
+    attributes:
+      label: MCP server logs (stderr)
+      description: >
+        Most editors expose these as "MCP server output" or similar. Boost writes
+        all diagnostics to stderr, so this is where its errors appear.
+      render: text

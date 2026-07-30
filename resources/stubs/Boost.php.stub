@@ -1,0 +1,17 @@
+<?php
+
+namespace Config;
+
+use CodeIgniterBoost\Boost\Config\Boost as BoostBaseConfig;
+
+/**
+ * Override any Boost default here. See the documented properties on
+ * CodeIgniterBoost\Boost\Config\Boost (vendor/codeigniter-boost/boost/src/Config/Boost.php)
+ * for what's available, e.g.:
+ *
+ *     public bool $enableEvaluateCode = true;
+ *     public int $maxRows = 500;
+ */
+class Boost extends BoostBaseConfig
+{
+}
