@@ -109,7 +109,7 @@ class DatabaseSchema extends BaseTool
                 $types = [];
 
                 foreach ($db->getFieldData($table) as $field) {
-                    $field = $this->toArray($field);
+                    $field                        = $this->toArray($field);
                     $types[$field['name'] ?? '?'] = $field['type'] ?? 'unknown';
                 }
 

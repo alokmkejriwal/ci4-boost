@@ -235,7 +235,7 @@ class BoostInstall extends BaseCommand
                 continue;
             }
 
-            $ok = $composer->write($agent, $composed);
+            $ok             = $composer->write($agent, $composed);
             $written[$path] = true;
 
             CLI::write(

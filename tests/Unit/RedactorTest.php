@@ -73,7 +73,7 @@ final class RedactorTest extends TestCase
 
     public function testRedactsInsideObjects(): void
     {
-        $nested = new \stdClass();
+        $nested           = new \stdClass();
         $nested->password = 'hunter2';
         $nested->hostname = 'db.internal';
 

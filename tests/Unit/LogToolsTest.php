@@ -89,7 +89,7 @@ final class LogToolsTest extends TestCase
         $this->clearLogs();
         $this->seedLogs('2026-07-30', implode("\n", array_map(
             static fn (int $i): string => "DEBUG - 2026-07-30 10:00:00 --> line {$i}",
-            range(1, 50)
+            range(1, 50),
         )));
 
         $config              = new BoostConfigClass();
@@ -206,8 +206,8 @@ final class LogToolsTest extends TestCase
         BoostConfig::set($config);
 
         ob_start();
-        $result       = (new EvaluateCode())->handle(['code' => 'echo "hello from the app"; return true;']);
-        $leaked       = (string) ob_get_clean();
+        $result = (new EvaluateCode())->handle(['code' => 'echo "hello from the app"; return true;']);
+        $leaked = (string) ob_get_clean();
 
         $this->assertSame('', $leaked, 'evaluate_code must not leak output to the caller');
         $this->assertStringContainsString('hello from the app', $result['output']);

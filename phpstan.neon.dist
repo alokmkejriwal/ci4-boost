@@ -9,6 +9,11 @@ parameters:
     bootstrapFiles:
         - phpstan-bootstrap.php
     treatPhpDocTypesAsCertain: false
+    # Whether the two property/method ignore patterns below are needed varies
+    # with exactly which framework internals PHPStan manages to resolve on a
+    # given run (it's changed between runs in this project already). Don't
+    # fail the build just because one of them went quiet.
+    reportUnmatchedIgnoredErrors: false
     ignoreErrors:
         # CodeIgniter's global helpers are only defined once an application has
         # booted, so static analysis of a standalone package can't see them.

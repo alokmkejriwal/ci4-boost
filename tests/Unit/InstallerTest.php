@@ -19,7 +19,7 @@ final class InstallerTest extends TestCase
 {
     private function agent(string $guidelines = 'CLAUDE.md', string $skills = '.claude/skills'): Agent
     {
-        return new class($guidelines, $skills) extends Agent {
+        return new class ($guidelines, $skills) extends Agent {
             public function __construct(private string $guidelines, private string $skills)
             {
             }
