@@ -14,7 +14,7 @@ Works with **Claude Code, Cursor, Codex CLI, Windsurf, Zed, GitHub Copilot** and
 **Antigravity**.
 
 > **Status: pre-1.0.** The protocol layer, SQL guard, redaction and installers
-> are covered by 127 automated tests. The tools that read framework internals are
+> are covered by 142 automated tests. The tools that read framework internals are
 > written against CodeIgniter's documented APIs and verified against its source,
 > but need a run of `php spark boost:doctor` on your project to confirm — see
 > [Production readiness](#production-readiness) for an honest account.
@@ -91,11 +91,19 @@ connectivity — and tells you which one is broken.
 | `read_log_entries` | Recent log lines, filterable by level |
 | `last_error` | Most recent ERROR+ entry with its stack trace |
 | `get_absolute_url` | Relative path or route name → real absolute URL |
+| `search_docs` | Keyword search over a bundled CodeIgniter 4 user guide index |
 | `evaluate_code` | Tinker-style PHP eval — **off by default**, see [Security](SECURITY.md) |
 
 Six of these have no Laravel Boost equivalent (`filter_list`, `event_list`,
 `validation_rule_list`, `shield_info`, `service_list`, `config_dump`) because they
 map CodeIgniter-specific concepts.
+
+`search_docs` is a local counterpart to Laravel Boost's hosted semantic
+`search-docs`, not a clone of it: it scores a bundled snapshot of the user
+guide's table of contents (title, keywords, a short summary) against your
+query and returns a link to the real page, entirely offline and without an
+embeddings model. Coarser than semantic search, but it needs nothing beyond
+PHP and never sends your query anywhere.
 
 `route_list` and `migration_status` read the framework's services directly rather
 than shelling out to `spark routes`/`migrate:status`. That's deliberate:
@@ -210,7 +218,7 @@ calling `Boost::registerAgent(MyAgent::class)`.
 An honest summary, because "it runs" and "it's safe to publish" aren't the same
 claim.
 
-**Well covered (127 tests, 632 assertions):**
+**Well covered (142 tests, 697 assertions):**
 
 - The MCP protocol layer, end-to-end over real stream handles: handshake, version
   negotiation, `tools/list`, `tools/call`, notifications, batches, malformed

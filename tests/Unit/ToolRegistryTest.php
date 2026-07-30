@@ -64,6 +64,7 @@ final class ToolRegistryTest extends TestCase
             'read_log_entries',
             'last_error',
             'get_absolute_url',
+            'search_docs',
         ] as $expected) {
             $this->assertContains($expected, $names, $expected.' should be registered by default');
         }

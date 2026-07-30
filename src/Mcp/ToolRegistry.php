@@ -37,6 +37,7 @@ class ToolRegistry
         Tools\ReadLogEntries::class,
         Tools\LastError::class,
         Tools\GetAbsoluteUrl::class,
+        Tools\SearchDocs::class,
         Tools\EvaluateCode::class,
     ];
 

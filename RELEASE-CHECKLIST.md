@@ -59,7 +59,7 @@ hosting, and a protocol layer that is fully testable (and now heavily tested).
 
 ## What is actually proven
 
-117 tests, 609 assertions, passing. Every PHP file syntax-checked on PHP 8.5.
+142 tests, 697 assertions, passing. Every PHP file syntax-checked on PHP 8.5.
 
 | Area | Coverage |
 | --- | --- |
@@ -192,7 +192,7 @@ Measured against https://laravel.com/docs/13.x/boost:
 | Get Absolute URL | ✅ plus named-route resolution |
 | Tinker (code execution) | ✅ `evaluate_code`, opt-in (Boost ships theirs enabled) |
 | Browser Logs tool | ❌ needs a JS injector into rendered pages — roadmap |
-| Search Docs (hosted 17k-entry semantic API) | ❌ requires a hosted service — roadmap (local embeddings over the CI4 userguide) |
+| Search Docs (hosted 17k-entry semantic API) | ✅ `search_docs` — local keyword index over 136 user guide pages, not semantic search (see roadmap) |
 | AI guidelines, composable | ✅ 8 documents |
 | Custom guidelines (`.ai/guidelines/`) | ✅ |
 | **Overriding** bundled guidelines by matching filename | ✅ |
@@ -210,7 +210,11 @@ Measured against https://laravel.com/docs/13.x/boost:
 2. A CI job that installs a real CodeIgniter app and runs `boost:doctor` against
    a MariaDB service container — this converts the whole "reasoned but not
    executed" section into proven.
-3. A `search_docs` tool over the CodeIgniter user guide (Laravel Boost's hosted
-   semantic search is the one feature not replicated; a local SQLite + embeddings
-   index over the userguide would close it).
+3. Upgrade `search_docs` from keyword matching to real semantic search (a local
+   SQLite + embeddings index over the userguide) to close the remaining gap
+   with Laravel Boost's hosted implementation — current version is a bundled
+   136-entry keyword index, not embeddings.
 4. Guidelines split by detected CI4 minor version, as Laravel Boost does.
+5. Keep `resources/docs-index/index.json` in sync as the CodeIgniter user guide
+   changes — it's a manually curated snapshot (v4.7.4, 2026-07-30), not
+   auto-generated from the live docs.

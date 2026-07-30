@@ -226,4 +226,40 @@ trait ShimAssertions
                 self::export($actual)
             ));
     }
+
+    public function assertGreaterThanOrEqual(mixed $expected, mixed $actual, string $message = ''): void
+    {
+        $actual >= $expected
+            ? $this->pass()
+            : $this->recordFailure($message !== '' ? $message : sprintf(
+                'Expected greater than or equal to %s, got %s',
+                self::export($expected),
+                self::export($actual)
+            ));
+    }
+
+    public function assertLessThanOrEqual(mixed $expected, mixed $actual, string $message = ''): void
+    {
+        $actual <= $expected
+            ? $this->pass()
+            : $this->recordFailure($message !== '' ? $message : sprintf(
+                'Expected less than or equal to %s, got %s',
+                self::export($expected),
+                self::export($actual)
+            ));
+    }
+
+    public function assertNotEmpty(mixed $actual, string $message = ''): void
+    {
+        ! empty($actual)
+            ? $this->pass()
+            : $this->recordFailure($message !== '' ? $message : 'Expected a non-empty value, got '.self::export($actual));
+    }
+
+    public function assertStringStartsWith(string $prefix, string $actual, string $message = ''): void
+    {
+        str_starts_with($actual, $prefix)
+            ? $this->pass()
+            : $this->recordFailure($message !== '' ? $message : "Expected '{$actual}' to start with '{$prefix}'");
+    }
 }

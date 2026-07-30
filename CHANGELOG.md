@@ -13,12 +13,17 @@ config surface may still change.
 
 ### Added
 
-- MCP server over stdio (`php spark boost:mcp --no-header`) with 17 tools:
+- MCP server over stdio (`php spark boost:mcp --no-header`) with 18 tools:
   `application_info`, `database_connections`, `database_schema`,
   `database_query`, `route_list`, `migration_status`, `model_inspector`,
   `filter_list`, `event_list`, `validation_rule_list`, `shield_info`,
   `service_list`, `config_dump`, `read_log_entries`, `last_error`,
-  `get_absolute_url`, `evaluate_code`.
+  `get_absolute_url`, `search_docs`, `evaluate_code`.
+- `search_docs`: local keyword search over a bundled snapshot of the CodeIgniter
+  4 user guide's table of contents (136 pages), returning matching pages with a
+  summary and a link to the authoritative manual page. The local counterpart to
+  Laravel Boost's hosted, embeddings-backed `search-docs` — coarser, but offline
+  and dependency-free, in keeping with the rest of the package.
 - `php spark boost:install` — detects configured coding agents and wires up the
   MCP server, guideline files and skills for each.
 - `php spark boost:update` — refreshes guidelines and skills.
