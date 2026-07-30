@@ -108,7 +108,7 @@ final class McpConfigWriterTest extends TestCase
 
     public function testJsonWriterWithoutAddServerConfigDoesNothing(): void
     {
-        $path = $this->tempFile('{"mcpServers":{}}', 'json');
+        $path   = $this->tempFile('{"mcpServers":{}}', 'json');
         $before = (string) file_get_contents($path);
 
         $this->assertFalse((new JsonFileWriter($path))->save());
@@ -139,7 +139,7 @@ final class McpConfigWriterTest extends TestCase
     {
         $path = $this->tempFile(
             "model = \"gpt-5\"\n\n[some_other_section]\nfoo = \"bar\"\n\n[mcp_servers.existing]\ncommand = \"node\"\n",
-            'toml'
+            'toml',
         );
 
         (new TomlFileWriter($path))
@@ -198,10 +198,10 @@ final class McpConfigWriterTest extends TestCase
         (new TomlFileWriter($path))
             ->configKey('mcp_servers')
             ->addServerConfig('x', [
-                'enabled' => true,
+                'enabled'  => true,
                 'disabled' => false,
-                'timeout' => 30,
-                'env'     => ['KEY' => 'value'],
+                'timeout'  => 30,
+                'env'      => ['KEY' => 'value'],
             ])
             ->save();
 

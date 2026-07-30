@@ -74,7 +74,7 @@ class RouteList extends BaseTool
         if ($method !== '') {
             $routes = array_values(array_filter(
                 $routes,
-                static fn (array $route): bool => strtolower($route['method']) === $method
+                static fn (array $route): bool => strtolower($route['method']) === $method,
             ));
         }
 
@@ -82,7 +82,7 @@ class RouteList extends BaseTool
             $routes = array_values(array_filter(
                 $routes,
                 static fn (array $route): bool => str_contains(strtolower($route['route']), $filter)
-                    || str_contains(strtolower($route['handler']), $filter)
+                    || str_contains(strtolower($route['handler']), $filter),
             ));
         }
 

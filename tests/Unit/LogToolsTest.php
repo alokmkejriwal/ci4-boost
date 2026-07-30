@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace CodeIgniterBoost\Boost\Tests\Unit;
 
+use CodeIgniterBoost\Boost\Config\Boost as BoostConfigClass;
 use CodeIgniterBoost\Boost\Mcp\Tools\EvaluateCode;
 use CodeIgniterBoost\Boost\Mcp\Tools\LastError;
 use CodeIgniterBoost\Boost\Mcp\Tools\ReadLogEntries;
-use CodeIgniterBoost\Boost\Config\Boost as BoostConfigClass;
 use CodeIgniterBoost\Boost\Support\BoostConfig;
 use CodeIgniterBoost\Boost\Tests\Support\TestCase;
 

@@ -45,7 +45,7 @@ class Factory
     {
         return array_values(array_filter(
             self::all(),
-            static fn (Agent $agent): bool => $agent->detectInProject($basePath)
+            static fn (Agent $agent): bool => $agent->detectInProject($basePath),
         ));
     }
 

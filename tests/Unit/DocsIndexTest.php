@@ -61,7 +61,7 @@ final class DocsIndexTest extends TestCase
             $this->assertGreaterThanOrEqual(
                 $results[$i]['score'],
                 $results[$i - 1]['score'],
-                'results must be sorted by descending relevance'
+                'results must be sorted by descending relevance',
             );
         }
     }

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace CodeIgniterBoost\Boost\Mcp\Tools;
 
+use Closure;
 use CodeIgniter\Events\Events;
 use CodeIgniterBoost\Boost\Mcp\BaseTool;
-use Closure;
 use ReflectionClass;
 use ReflectionFunction;
 use Throwable;
@@ -96,7 +96,7 @@ class EventList extends BaseTool
         try {
             return array_map(
                 static fn (string $file): string => function_exists('clean_path') ? clean_path($file) : $file,
-                Events::getFiles()
+                Events::getFiles(),
             );
         } catch (Throwable) {
             return [];

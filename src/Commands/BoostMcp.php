@@ -76,7 +76,7 @@ class BoostMcp extends BaseCommand
         fwrite(STDERR, sprintf(
             "[codeigniter-boost] v%s ready on stdio with %d tool(s).\n",
             Boost::VERSION,
-            $registry->count()
+            $registry->count(),
         ));
 
         $server = (new Server($registry, 'codeigniter-boost', Boost::VERSION))

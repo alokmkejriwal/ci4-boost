@@ -35,11 +35,11 @@ class Server
     public const JSONRPC_VERSION = '2.0';
 
     // JSON-RPC 2.0 reserved error codes.
-    public const ERROR_PARSE           = -32700;
-    public const ERROR_INVALID_REQUEST = -32600;
+    public const ERROR_PARSE            = -32700;
+    public const ERROR_INVALID_REQUEST  = -32600;
     public const ERROR_METHOD_NOT_FOUND = -32601;
-    public const ERROR_INVALID_PARAMS  = -32602;
-    public const ERROR_INTERNAL        = -32603;
+    public const ERROR_INVALID_PARAMS   = -32602;
+    public const ERROR_INTERNAL         = -32603;
 
     /**
      * @var resource|null
@@ -313,7 +313,9 @@ class Server
             return $this->toolResult('Error: '.$e->getMessage(), true);
         }
 
-        $isError = is_array($result) && isset($result['error']) && $result['error'] !== null;
+        // isset() already excludes a null 'error' value, so there is no
+        // separate null case left to check for.
+        $isError = is_array($result) && isset($result['error']);
 
         return $this->toolResult($this->stringifyResult($result), $isError);
     }
@@ -329,7 +331,7 @@ class Server
 
         $json = json_encode(
             $result,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PARTIAL_OUTPUT_ON_ERROR,
         );
 
         return $json === false ? '(unserializable result)' : $json;
@@ -380,7 +382,7 @@ class Server
             $json = json_encode($this->errorResponse(
                 $response['id'] ?? null,
                 self::ERROR_INTERNAL,
-                'Failed to encode response.'
+                'Failed to encode response.',
             ));
         }
 
@@ -402,7 +404,7 @@ class Server
 
         fwrite(
             $this->errorOutput,
-            sprintf("[codeigniter-boost] %s: %s in %s:%d\n", $e::class, $e->getMessage(), $e->getFile(), $e->getLine())
+            sprintf("[codeigniter-boost] %s: %s in %s:%d\n", $e::class, $e->getMessage(), $e->getFile(), $e->getLine()),
         );
     }
 

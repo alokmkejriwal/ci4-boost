@@ -207,7 +207,7 @@ final class ToolBehaviourTest extends TestCase
 
         BoostFakeConfigRegistry::$db->rows = array_map(
             static fn (int $i): array => ['id' => $i],
-            range(1, 500)
+            range(1, 500),
         );
 
         $config          = new BoostConfigClass();
@@ -454,11 +454,11 @@ final class ToolBehaviourTest extends TestCase
             $this->assertArrayHasKey('result', $response, $tool->name().' returned a transport error');
             $this->assertIsString(
                 $response['result']['content'][0]['text'] ?? null,
-                $tool->name().' must return text content'
+                $tool->name().' must return text content',
             );
             $this->assertIsString(
                 json_encode($response),
-                $tool->name().' response must be JSON-encodable'
+                $tool->name().' response must be JSON-encodable',
             );
         }
     }
@@ -497,7 +497,7 @@ final class ToolBehaviourTest extends TestCase
             $this->assertStringNotContainsString(
                 $secret,
                 (string) json_encode($response),
-                $tool->name().' leaked a credential'
+                $tool->name().' leaked a credential',
             );
         }
     }

@@ -92,7 +92,7 @@ class DatabaseSchema extends BaseTool
 
         return array_values(array_filter(
             $tables,
-            static fn ($table): bool => str_contains(strtolower((string) $table), strtolower($filter))
+            static fn ($table): bool => str_contains(strtolower((string) $table), strtolower($filter)),
         ));
     }
 
@@ -109,8 +109,8 @@ class DatabaseSchema extends BaseTool
                 $types = [];
 
                 foreach ($db->getFieldData($table) as $field) {
-                    $field                          = $this->toArray($field);
-                    $types[$field['name'] ?? '?']   = $field['type'] ?? 'unknown';
+                    $field = $this->toArray($field);
+                    $types[$field['name'] ?? '?'] = $field['type'] ?? 'unknown';
                 }
 
                 $out[$table] = $types;

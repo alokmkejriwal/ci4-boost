@@ -76,7 +76,7 @@ class LastError extends BaseTool
             'found'   => false,
             'message' => sprintf(
                 'No ERROR-level or higher entries in the %d most recent log file(s).',
-                count($files)
+                count($files),
             ),
         ];
     }

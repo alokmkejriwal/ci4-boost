@@ -121,7 +121,7 @@ class BoostDoctor extends BaseCommand
         if ($php === 'php') {
             $this->warn(
                 'Could not resolve an absolute PHP path; editors may fail to launch the server '
-                .'because they do not inherit your shell PATH. Set $phpBinary in app/Config/Boost.php.'
+                .'because they do not inherit your shell PATH. Set $phpBinary in app/Config/Boost.php.',
             );
         } else {
             $this->ok('PHP binary for editors: '.$php);
@@ -159,7 +159,7 @@ class BoostDoctor extends BaseCommand
         if ($config->enableEvaluateCode) {
             $this->warn(
                 'evaluate_code is ENABLED. This grants the agent arbitrary PHP execution '
-                .'(equivalent to shell access). Only acceptable in local development.'
+                .'(equivalent to shell access). Only acceptable in local development.',
             );
 
             if (defined('ENVIRONMENT') && ENVIRONMENT === 'production') {
@@ -219,7 +219,7 @@ class BoostDoctor extends BaseCommand
                 CLI::write(sprintf(
                     '         %-22s %s',
                     $tool->name(),
-                    $tool->isReadOnly() ? 'read-only' : 'MUTATING'
+                    $tool->isReadOnly() ? 'read-only' : 'MUTATING',
                 ), 'dark_gray');
             }
         }
@@ -350,7 +350,7 @@ class BoostDoctor extends BaseCommand
         if (! str_contains($contents, '--no-header')) {
             $this->fail(
                 $label.': '.$relativePath.' is missing the --no-header argument. '
-                .'CodeIgniter\'s CLI banner will corrupt the JSON-RPC stream. Re-run boost:install.'
+                .'CodeIgniter\'s CLI banner will corrupt the JSON-RPC stream. Re-run boost:install.',
             );
 
             return;
@@ -380,7 +380,7 @@ class BoostDoctor extends BaseCommand
             $this->ok(sprintf(
                 'Connected (%s), %d table(s) visible',
                 $db->DBDriver ?? 'unknown driver',
-                is_array($tables) ? count($tables) : 0
+                is_array($tables) ? count($tables) : 0,
             ));
         } catch (Throwable $e) {
             // Not fatal: the non-database tools remain fully useful.

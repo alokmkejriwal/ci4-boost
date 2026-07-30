@@ -75,7 +75,7 @@ foreach (get_declared_classes() as $class) {
                 $e::class,
                 $e->getMessage(),
                 basename($e->getFile()),
-                $e->getLine()
+                $e->getLine(),
             );
         } finally {
             try {
@@ -125,7 +125,7 @@ printf(
     $totalTests,
     $totalAssertions,
     count($failures),
-    count($errors)
+    count($errors),
 );
 
 if ($failures === [] && $errors === []) {

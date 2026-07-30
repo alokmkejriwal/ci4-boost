@@ -114,7 +114,7 @@ class GuidelineComposer
                 $pattern,
                 static fn (): string => $block,
                 $existing,
-                1
+                1,
             ) ?? $existing;
         } elseif (trim($existing) === '') {
             $updated = $block."\n";

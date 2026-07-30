@@ -26,7 +26,7 @@ trait ShimAssertions
         $this->shimFailures[] = sprintf(
             '%s (line %s)',
             $message,
-            $frame['line'] ?? '?'
+            $frame['line'] ?? '?',
         );
     }
 
@@ -79,7 +79,7 @@ trait ShimAssertions
             : $this->recordFailure($message !== '' ? $message : sprintf(
                 'Expected %s, got %s',
                 self::export($expected),
-                self::export($actual)
+                self::export($actual),
             ));
     }
 
@@ -97,7 +97,7 @@ trait ShimAssertions
             : $this->recordFailure($message !== '' ? $message : sprintf(
                 'Expected %s, got %s',
                 self::export($expected),
-                self::export($actual)
+                self::export($actual),
             ));
     }
 
@@ -223,7 +223,7 @@ trait ShimAssertions
             : $this->recordFailure($message !== '' ? $message : sprintf(
                 'Expected greater than %s, got %s',
                 self::export($expected),
-                self::export($actual)
+                self::export($actual),
             ));
     }
 
@@ -234,7 +234,7 @@ trait ShimAssertions
             : $this->recordFailure($message !== '' ? $message : sprintf(
                 'Expected greater than or equal to %s, got %s',
                 self::export($expected),
-                self::export($actual)
+                self::export($actual),
             ));
     }
 
@@ -245,7 +245,7 @@ trait ShimAssertions
             : $this->recordFailure($message !== '' ? $message : sprintf(
                 'Expected less than or equal to %s, got %s',
                 self::export($expected),
-                self::export($actual)
+                self::export($actual),
             ));
     }
 

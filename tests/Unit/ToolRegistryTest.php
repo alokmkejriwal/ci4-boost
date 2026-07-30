@@ -83,11 +83,11 @@ final class ToolRegistryTest extends TestCase
             $this->assertSame(
                 $name,
                 strtolower($name),
-                $name.': tool names should be lower snake_case'
+                $name.': tool names should be lower snake_case',
             );
             $this->assertTrue(
                 strlen($tool->description()) > 40,
-                $name.': description is too short for an agent to route on'
+                $name.': description is too short for an agent to route on',
             );
 
             $schema = $tool->inputSchema();
@@ -118,7 +118,7 @@ final class ToolRegistryTest extends TestCase
                 $this->assertArrayHasKey(
                     $field,
                     $properties,
-                    $tool->name().": required field '{$field}' is not described in properties"
+                    $tool->name().": required field '{$field}' is not described in properties",
                 );
             }
         }

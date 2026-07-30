@@ -142,10 +142,50 @@ submission rules:
 2. Create the GitHub repository, then:
    `git init && git add . && git commit -m "Initial release" && git push`.
    composer.json is already at the repository root, as Packagist requires.
-3. Confirm GitHub Actions goes green (5 jobs: PHPUnit on 8.1–8.4, standalone
+3. Confirm GitHub Actions goes green (5 jobs: PHPUnit on 8.2–8.4, standalone
    runner, PHPStan, CS, lint). The PHPUnit job runs `composer validate --strict`
-   first, which is the same check Packagist applies. Expect to iterate on
-   PHPStan/CS on the first run — neither could be executed here.
+   first, which is the same check Packagist applies.
+
+   The first real CI run (never executable in this sandbox) surfaced issues no
+   amount of source-reading could have caught:
+   - **PHP floor was wrong.** composer.json originally required `php: ^8.1`, but
+     `codeigniter4/framework: ^4.4` resolves to the latest matching tag
+     (currently 4.7.x), which itself requires PHP ^8.2. CodeIgniter's own
+     supported floor has moved to 8.2; the package's floor was bumped to match
+     and the CI matrix dropped the 8.1 job accordingly. `php -l` linting still
+     runs on 8.1 as a cheap syntax sanity check.
+   - **`Config\Modules` not found under the real framework.** CodeIgniter's own
+     `BaseConfig::__construct()` unconditionally does `new Modules()`. Every
+     real CI4 *application* ships `app/Config/Modules.php`; this package's own
+     repo, being a library with no app skeleton, does not — so instantiating
+     even our own `Config\Boost` class under the real framework threw. Fixed
+     with a `class_alias` stand-in in `tests/bootstrap.php`, scoped to this
+     repo's own test suite only.
+   - **PHPStan found 23 errors** once run against the real framework's
+     actual types. Twelve were `EXIT_SUCCESS`/`EXIT_ERROR` "constant not
+     found" (those constants live in `app/Config/Constants.php`, which every
+     real CI4 *application* ships but the bare `codeigniter4/framework`
+     package does not) — fixed with a PHPStan-only `phpstan-bootstrap.php`
+     that defines them, wired in via `bootstrapFiles`. Six were genuine dead
+     code once the framework's real types were visible — two dead
+     `catch (Throwable)` blocks that can't fire because the class was
+     already proven to exist by a prior `class_exists()` check
+     (`ModelInspector`, `ServiceList`), a redundant `?? ''`/`?? null`/`?? []`
+     on a value PHPStan could prove is never null (`Server::handleToolsCall`,
+     `DatabaseQuery::cteNames`, `TomlFileWriter::replaceOrAppendBlock`), and
+     a no-op `array_values()` on an array `rsort()` already reindexes
+     (`LogFiles`) — all simplified away. The remaining three are
+     intentionally defensive checks that are tautological only because of
+     *this* CI run's specific dependency versions (a `method_exists()` guard
+     for a CLI method added in a newer framework release than our `^4.4`
+     floor requires, a `PHP_BINARY !== ''` check for exotic SAPIs PHPStan's
+     stubs assume can't happen, and Shield's `class_exists()` detection,
+     which is "impossible" only because Shield isn't a dependency of this
+     package) — each narrowly ignored in `phpstan.neon.dist`, scoped to the
+     exact file and error identifier, with a comment explaining why the
+     check stays.
+   - **CS-fixer wanted trailing commas** in ~30 files (a rule that wasn't
+     active when the code was hand-formatted without the real tool). Applied.
 4. Run the real-world smoke test (previous section) on one of your own CI4
    projects and read `boost:doctor --verbose` output.
 5. Only after 3 and 4 are green: tag the release. Tags must match Packagist's

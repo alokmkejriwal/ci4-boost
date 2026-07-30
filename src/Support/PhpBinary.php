@@ -50,7 +50,7 @@ class PhpBinary
     {
         $base = rtrim(
             defined('ROOTPATH') ? ROOTPATH : (getcwd() ?: '.'),
-            '/\\'
+            '/\\',
         );
 
         return $base.DIRECTORY_SEPARATOR.'spark';

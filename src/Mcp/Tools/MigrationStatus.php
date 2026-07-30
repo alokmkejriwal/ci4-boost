@@ -117,11 +117,11 @@ class MigrationStatus extends BaseTool
                 }
 
                 $migrations[] = [
-                    'namespace' => $namespace,
-                    'version'   => $migration->version ?? (string) $uid,
-                    'name'      => $migration->name ?? '',
-                    'applied'   => $row !== null,
-                    'batch'     => $row->batch ?? null,
+                    'namespace'  => $namespace,
+                    'version'    => $migration->version ?? (string) $uid,
+                    'name'       => $migration->name ?? '',
+                    'applied'    => $row !== null,
+                    'batch'      => $row->batch ?? null,
                     'applied_at' => isset($row->time) ? date('Y-m-d H:i:s', (int) $row->time) : null,
                 ];
             }

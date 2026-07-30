@@ -72,7 +72,7 @@ final class InstallerTest extends TestCase
         $this->assertGreaterThan(0, strpos($composed, 'First section'));
         $this->assertTrue(
             strpos($composed, 'First section') < strpos($composed, 'Second section'),
-            'Guidelines must be ordered by filename so numeric prefixes control sequence'
+            'Guidelines must be ordered by filename so numeric prefixes control sequence',
         );
     }
 
@@ -87,7 +87,7 @@ final class InstallerTest extends TestCase
         $this->assertStringContainsString('Our team rules', $composed);
         $this->assertTrue(
             strpos($composed, 'Second section') < strpos($composed, 'Our team rules'),
-            'Custom guidelines should come after bundled ones so they win on conflict'
+            'Custom guidelines should come after bundled ones so they win on conflict',
         );
     }
 
@@ -184,7 +184,7 @@ final class InstallerTest extends TestCase
         $this->assertFileExists($project.'/.claude/skills/demo-skill/SKILL.md');
         $this->assertStringContainsString(
             'Bundled body',
-            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md')
+            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md'),
         );
     }
 
@@ -201,7 +201,7 @@ final class InstallerTest extends TestCase
 
         $this->assertStringContainsString(
             'Updated body',
-            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md')
+            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md'),
         );
     }
 
@@ -233,7 +233,7 @@ final class InstallerTest extends TestCase
 
         $this->assertStringContainsString(
             'PROJECT VERSION',
-            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md')
+            (string) file_get_contents($project.'/.claude/skills/demo-skill/SKILL.md'),
         );
     }
 
@@ -259,7 +259,7 @@ final class InstallerTest extends TestCase
         $this->assertFileExists($project.'/.testagent/mcp.json');
         $this->assertFalse(
             is_file($project.'/public/.testagent/mcp.json'),
-            'Config must not be written into public/'
+            'Config must not be written into public/',
         );
     }
 
@@ -277,7 +277,7 @@ final class InstallerTest extends TestCase
             foreach ([$agent->guidelinesPath(), $agent->skillsPath(), $agent->mcpConfigPath() ?? 'x'] as $path) {
                 $this->assertFalse(
                     str_starts_with($path, '/') || str_contains($path, '..'),
-                    $agent->name().' paths must be project-relative and must not traverse: '.$path
+                    $agent->name().' paths must be project-relative and must not traverse: '.$path,
                 );
             }
         }
@@ -301,7 +301,7 @@ final class InstallerTest extends TestCase
 
         $this->assertFalse(
             Factory::find('antigravity')->detectInProject($project),
-            'Antigravity must not be detected purely from .agents/'
+            'Antigravity must not be detected purely from .agents/',
         );
     }
 
@@ -312,7 +312,7 @@ final class InstallerTest extends TestCase
 
         $detected = array_map(
             static fn (Agent $agent): string => $agent->name(),
-            Factory::detected($project)
+            Factory::detected($project),
         );
 
         $this->assertContains('claude_code', $detected);

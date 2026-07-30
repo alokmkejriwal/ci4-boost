@@ -36,9 +36,10 @@ class LogFiles
         // Sort by filename descending rather than mtime: filenames are
         // ISO-dated so this is stable, and mtime can be misleading when files
         // are copied between environments.
+        // rsort() already reindexes with sequential integer keys.
         rsort($files, SORT_STRING);
 
-        return array_values($files);
+        return $files;
     }
 
     public static function latest(): ?string

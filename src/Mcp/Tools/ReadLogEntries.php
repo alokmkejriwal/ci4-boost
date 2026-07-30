@@ -70,15 +70,15 @@ class ReadLogEntries extends BaseTool
         if ($level !== '') {
             $all = array_values(array_filter(
                 $all,
-                static fn (string $line): bool => str_starts_with($line, $level.' - ')
+                static fn (string $line): bool => str_starts_with($line, $level.' - '),
             ));
         }
 
         return [
-            'file'          => basename($file),
-            'total_lines'   => count($all),
-            'returned'      => min($lines, count($all)),
-            'lines'         => array_slice($all, -$lines),
+            'file'        => basename($file),
+            'total_lines' => count($all),
+            'returned'    => min($lines, count($all)),
+            'lines'       => array_slice($all, -$lines),
         ];
     }
 }

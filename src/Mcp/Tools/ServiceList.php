@@ -8,7 +8,6 @@ use CodeIgniterBoost\Boost\Mcp\BaseTool;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionNamedType;
-use Throwable;
 
 class ServiceList extends BaseTool
 {
@@ -51,11 +50,9 @@ class ServiceList extends BaseTool
         $services = [];
 
         foreach ($this->serviceClasses() as $class) {
-            try {
-                $reflection = new ReflectionClass($class);
-            } catch (Throwable) {
-                continue;
-            }
+            // serviceClasses() only returns classes that already passed
+            // class_exists(), so ReflectionClass cannot throw here.
+            $reflection = new ReflectionClass($class);
 
             foreach ($reflection->getMethods(ReflectionMethod::IS_PUBLIC | ReflectionMethod::IS_STATIC) as $method) {
                 $name = $method->getName();

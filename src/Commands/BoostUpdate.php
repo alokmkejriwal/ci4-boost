@@ -69,7 +69,7 @@ class BoostUpdate extends BaseCommand
             $message = sprintf(
                 '[ok] %s: guidelines refreshed, %d skill(s) updated',
                 $agent->displayName(),
-                count($installed)
+                count($installed),
             );
 
             if ($skipped !== []) {

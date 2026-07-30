@@ -6,6 +6,8 @@ parameters:
         analyseAndScan:
             - tests/Support/FakeCodeIgniter.php
             - tests/Support/FakeConfigClasses.php
+    bootstrapFiles:
+        - phpstan-bootstrap.php
     treatPhpDocTypesAsCertain: false
     ignoreErrors:
         # CodeIgniter's global helpers are only defined once an application has
@@ -18,3 +20,24 @@ parameters:
             message: '#^Cannot access property .* on .*(object|null).*$#'
         -
             message: '#^Cannot call method .* on .*(object|null).*$#'
+        # Defensive method_exists() guard against older codeigniter4/framework
+        # releases that predate CLI::setInputOutput() — our composer.json
+        # allows those versions (^4.4) even though the one locked in this CI
+        # run happens to have the method, which is what makes PHPStan call the
+        # check tautological here.
+        -
+            identifier: function.alreadyNarrowedType
+            path: src/Commands/BoostMcp.php
+        # PHP_BINARY is empty on some exotic SAPIs (see the comment in this
+        # file); PHPStan's stub types it as always non-empty, so it can't see
+        # why the fallback exists. Real-world defensiveness beats the stub.
+        -
+            identifier: notIdentical.alwaysTrue
+            path: src/Support/PhpBinary.php
+        # Deliberately probes for CodeIgniter Shield's config classes to
+        # detect whether the optional shield package is installed. They will
+        # never exist in *this* package's own analysis (Shield isn't a
+        # dependency of it), which is exactly the case the check exists for.
+        -
+            identifier: function.impossibleType
+            path: src/Mcp/Tools/ShieldInfo.php

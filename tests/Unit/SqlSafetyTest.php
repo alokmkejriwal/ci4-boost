@@ -93,7 +93,7 @@ final class SqlSafetyTest extends TestCase
         foreach ($this->allowedQueries() as $query) {
             $this->assertTrue(
                 SqlSafety::isReadOnly($query),
-                'Should have been allowed: '.$query
+                'Should have been allowed: '.$query,
             );
         }
     }
@@ -103,7 +103,7 @@ final class SqlSafetyTest extends TestCase
         foreach ($this->blockedQueries() as $query) {
             $this->assertFalse(
                 SqlSafety::isReadOnly($query),
-                'Should have been blocked: '.$query
+                'Should have been blocked: '.$query,
             );
         }
     }
@@ -147,7 +147,7 @@ final class SqlSafetyTest extends TestCase
         ] as [$query, $keyword]) {
             $this->assertFalse(
                 SqlSafety::isReadOnly($query, [$keyword]),
-                $keyword.' must stay blocked even when allow-listed'
+                $keyword.' must stay blocked even when allow-listed',
             );
         }
     }

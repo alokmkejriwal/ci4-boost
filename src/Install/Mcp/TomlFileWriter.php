@@ -40,7 +40,7 @@ class TomlFileWriter
      */
     public function addServerConfig(string $serverName, array $serverConfig): static
     {
-        $this->pendingServerName = $serverName;
+        $this->pendingServerName   = $serverName;
         $this->pendingServerConfig = $serverConfig;
 
         return $this;
@@ -128,9 +128,11 @@ class TomlFileWriter
             return $replaced ?? $existing;
         }
 
+        // Reaching this point means $existing is non-empty: the early return
+        // above already handled the empty-file case.
         $separator = str_ends_with($existing, "\n") ? '' : "\n";
 
-        if (! str_ends_with($existing, "\n\n") && $existing !== '') {
+        if (! str_ends_with($existing, "\n\n")) {
             $separator .= "\n";
         }
 

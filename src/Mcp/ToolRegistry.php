@@ -6,7 +6,6 @@ namespace CodeIgniterBoost\Boost\Mcp;
 
 use CodeIgniterBoost\Boost\Config\Boost as BoostConfigClass;
 use CodeIgniterBoost\Boost\Mcp\Contracts\ToolInterface;
-use CodeIgniterBoost\Boost\Mcp\Tools;
 
 class ToolRegistry
 {

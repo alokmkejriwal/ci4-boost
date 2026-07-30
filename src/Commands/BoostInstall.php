@@ -57,7 +57,7 @@ class BoostInstall extends BaseCommand
         CLI::newLine();
         CLI::write('Configuring CodeIgniter Boost for: '.implode(', ', array_map(
             static fn (Agent $agent): string => $agent->displayName(),
-            $agents
+            $agents,
         )), 'green');
 
         CLI::newLine();
@@ -103,7 +103,7 @@ class BoostInstall extends BaseCommand
         if ($detected !== []) {
             CLI::write('Detected: '.implode(', ', array_map(
                 static fn (Agent $agent): string => $agent->displayName(),
-                $detected
+                $detected,
             )), 'dark_gray');
 
             return $detected;
@@ -199,7 +199,7 @@ class BoostInstall extends BaseCommand
 
             CLI::write(
                 '  '.($ok ? '[ok]' : '[fail]').' '.$agent->displayName().': '.$agent->mcpConfigPath(),
-                $ok ? 'green' : 'red'
+                $ok ? 'green' : 'red',
             );
         }
     }
@@ -235,12 +235,12 @@ class BoostInstall extends BaseCommand
                 continue;
             }
 
-            $ok            = $composer->write($agent, $composed);
+            $ok = $composer->write($agent, $composed);
             $written[$path] = true;
 
             CLI::write(
                 '  '.($ok ? '[ok]' : '[fail]').' '.$agent->displayName().': '.$path,
-                $ok ? 'green' : 'red'
+                $ok ? 'green' : 'red',
             );
         }
     }
@@ -313,7 +313,7 @@ class BoostInstall extends BaseCommand
                 '  %-14s %-26s mcp: %s',
                 $agent->name(),
                 $agent->displayName(),
-                $agent->mcpConfigPath() ?? '(manual)'
+                $agent->mcpConfigPath() ?? '(manual)',
             ));
         }
     }

@@ -72,6 +72,23 @@ if (! defined('APP_NAMESPACE')) {
 }
 
 // ---------------------------------------------------------------------------
+// Config\Modules stand-in (needed under the REAL framework, not just the fake)
+// ---------------------------------------------------------------------------
+//
+// CodeIgniter\Config\BaseConfig::__construct() unconditionally does
+// `new Modules()` (i.e. \Config\Modules). Every real CI4 *application* ships
+// app/Config/Modules.php, so this is never an issue there -- but this
+// package's own repo is a library with no app skeleton, so instantiating any
+// Config\* subclass (including our own Config\Boost) under the real
+// framework throws "Class Config\Modules not found". A minimal stand-in --
+// the same shape the app starter ships -- fixes this without affecting real
+// applications, since this file is never autoloaded outside this repo's own
+// test suite.
+if (class_exists(\CodeIgniter\Modules\Modules::class) && ! class_exists(\Config\Modules::class, false)) {
+    class_alias(\CodeIgniter\Modules\Modules::class, \Config\Modules::class);
+}
+
+// ---------------------------------------------------------------------------
 // Minimal CodeIgniter surface (only when the real framework is absent)
 // ---------------------------------------------------------------------------
 
@@ -82,7 +99,7 @@ if (! class_exists(\CodeIgniter\Config\BaseConfig::class)) {
      */
     class_alias(
         \CodeIgniterBoost\Boost\Tests\Support\StubBaseConfig::class,
-        \CodeIgniter\Config\BaseConfig::class
+        \CodeIgniter\Config\BaseConfig::class,
     );
 
     // Simulated framework helpers (config(), service(), db_connect(), ...) so

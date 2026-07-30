@@ -65,7 +65,7 @@ final class ServerTest extends TestCase
 
         $this->assertSame(
             Server::SUPPORTED_PROTOCOL_VERSIONS[0],
-            $response['result']['protocolVersion']
+            $response['result']['protocolVersion'],
         );
     }
 
@@ -86,7 +86,7 @@ final class ServerTest extends TestCase
         foreach (['notifications/initialized', 'notifications/cancelled'] as $method) {
             $this->assertNull(
                 $this->send($this->server(), ['jsonrpc' => '2.0', 'method' => $method]),
-                $method.' must not produce a response'
+                $method.' must not produce a response',
             );
         }
     }
@@ -105,7 +105,7 @@ final class ServerTest extends TestCase
     {
         $response = $this->send(
             $this->server(new FakeTool('alpha'), new FakeTool('beta', readOnly: false)),
-            ['jsonrpc' => '2.0', 'id' => 7, 'method' => 'tools/list']
+            ['jsonrpc' => '2.0', 'id' => 7, 'method' => 'tools/list'],
         );
 
         $tools = $response['result']['tools'];
@@ -124,7 +124,7 @@ final class ServerTest extends TestCase
         // reject the response.
         $response = $this->send(
             $this->server(new FakeTool('alpha'), new FakeTool('beta')),
-            ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list']
+            ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'],
         );
 
         $this->assertTrue(array_is_list($response['result']['tools']));
@@ -394,7 +394,7 @@ final class ServerTest extends TestCase
         // stdout must remain pure protocol; the diagnostic goes to stderr.
         $this->assertCount(
             1,
-            array_values(array_filter(explode("\n", $stdout), static fn ($l): bool => trim($l) !== ''))
+            array_values(array_filter(explode("\n", $stdout), static fn ($l): bool => trim($l) !== '')),
         );
         $this->assertStringContainsString('fake tool exploded', $stderr);
         $this->assertStringContainsString('[codeigniter-boost]', $stderr);

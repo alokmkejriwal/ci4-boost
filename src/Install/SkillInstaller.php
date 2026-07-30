@@ -61,7 +61,7 @@ class SkillInstaller
             file_put_contents(
                 $destDir.DIRECTORY_SEPARATOR.self::MARKER_FILE,
                 "Managed by `php spark boost:update`.\n"
-                ."Delete this file to take ownership of the folder and stop it being overwritten.\n"
+                ."Delete this file to take ownership of the folder and stop it being overwritten.\n",
             );
             $installed[] = $skillName;
         }

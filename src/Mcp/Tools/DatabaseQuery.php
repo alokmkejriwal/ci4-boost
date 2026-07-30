@@ -133,6 +133,8 @@ class DatabaseQuery extends BaseTool
             return [];
         }
 
-        return $matches[1] ?? [];
+        // preg_match_all() always populates every capture-group slot (as an
+        // empty array when nothing matched) once it hasn't returned false.
+        return $matches[1];
     }
 }

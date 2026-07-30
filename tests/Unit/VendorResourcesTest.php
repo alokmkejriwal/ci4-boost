@@ -20,7 +20,7 @@ final class VendorResourcesTest extends TestCase
 {
     private function agent(): Agent
     {
-        return new class() extends Agent {
+        return new class () extends Agent {
             public function name(): string
             {
                 return 'test_agent';
@@ -60,11 +60,11 @@ final class VendorResourcesTest extends TestCase
         $pkg = $project.'/vendor/acme/ci4-payments';
         $this->writeFile(
             $pkg.'/resources/boost/guidelines/90-acme-payments.md',
-            '## Acme Payments conventions from vendor'
+            '## Acme Payments conventions from vendor',
         );
         $this->writeFile(
             $pkg.'/resources/boost/skills/acme-payments/SKILL.md',
-            "---\nname: acme-payments\n---\nVendor skill body"
+            "---\nname: acme-payments\n---\nVendor skill body",
         );
 
         // A package without boost resources, to prove it is ignored.
@@ -79,7 +79,7 @@ final class VendorResourcesTest extends TestCase
                         ['name' => 'acme/ci4-payments', 'install-path' => '../acme/ci4-payments'],
                         ['name' => 'other/lib', 'install-path' => '../other/lib'],
                     ],
-                ])
+                ]),
             );
         }
 
@@ -161,7 +161,7 @@ final class VendorResourcesTest extends TestCase
         $this->assertTrue(
             strpos($composed, 'Bundled core') < strpos($composed, 'OUR database rules')
             && strpos($composed, 'OUR database rules') < strpos($composed, 'Bundled models'),
-            'Overridden section must keep its original position'
+            'Overridden section must keep its original position',
         );
     }
 
@@ -194,7 +194,7 @@ final class VendorResourcesTest extends TestCase
         $this->assertContains('acme-payments', $installed);
         $this->assertStringContainsString(
             'Vendor skill body',
-            (string) file_get_contents($project.'/.claude/skills/acme-payments/SKILL.md')
+            (string) file_get_contents($project.'/.claude/skills/acme-payments/SKILL.md'),
         );
     }
 
@@ -208,7 +208,7 @@ final class VendorResourcesTest extends TestCase
 
         $this->assertStringContainsString(
             'PROJECT skill wins',
-            (string) file_get_contents($project.'/.claude/skills/acme-payments/SKILL.md')
+            (string) file_get_contents($project.'/.claude/skills/acme-payments/SKILL.md'),
         );
     }
 

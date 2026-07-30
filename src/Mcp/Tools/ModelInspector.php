@@ -115,7 +115,7 @@ class ModelInspector extends BaseTool
 
         try {
             $iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS)
+                new RecursiveDirectoryIterator($base, FilesystemIterator::SKIP_DOTS),
             );
         } catch (Throwable) {
             return [];
@@ -135,11 +135,9 @@ class ModelInspector extends BaseTool
                 continue;
             }
 
-            try {
-                $reflection = new ReflectionClass($class);
-            } catch (Throwable) {
-                continue;
-            }
+            // $class has already passed class_exists() above, so
+            // ReflectionClass cannot throw here.
+            $reflection = new ReflectionClass($class);
 
             if (! $reflection->isInstantiable() || ! $reflection->isSubclassOf(Model::class)) {
                 continue;

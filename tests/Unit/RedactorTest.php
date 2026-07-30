@@ -40,12 +40,12 @@ final class RedactorTest extends TestCase
     public function testLeavesHarmlessValuesAlone(): void
     {
         $result = Redactor::redactArray([
-            'baseURL'      => 'https://example.test/',
-            'indexPage'    => 'index.php',
-            'port'         => 3306,
-            'DBDriver'     => 'MySQLi',
-            'debug'        => true,
-            'charset'      => 'utf8mb4',
+            'baseURL'       => 'https://example.test/',
+            'indexPage'     => 'index.php',
+            'port'          => 3306,
+            'DBDriver'      => 'MySQLi',
+            'debug'         => true,
+            'charset'       => 'utf8mb4',
             'sessionDriver' => 'FileHandler',
         ]);
 

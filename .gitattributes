@@ -6,6 +6,7 @@
 /.php-cs-fixer.dist.php export-ignore
 /phpunit.xml.dist   export-ignore
 /phpstan.neon.dist  export-ignore
+/phpstan-bootstrap.php export-ignore
 /CONTRIBUTING.md    export-ignore
 
 * text=auto eol=lf
